@@ -11,7 +11,7 @@ input{position:absolute;inset:0;width:100%;height:100%;border-radius:0;outline:0
 .z i{flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--s)}.z u{flex:none;width:max(1px,.07em);height:1.02em;background:var(--s);animation:blink 1.06s steps(1) infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 form button{position:absolute;left:-99px;width:1px;height:1px;opacity:0}
 ul{list-style:none}.t{display:block;transition:color .45s ease}.t:hover,ul:has(.t:hover) .t:not(:hover){color:var(--g)}.t:hover{color:var(--s)}
-.m{min-height:var(--z);margin-top:0!important}.t:focus-visible{outline:2px solid var(--s);outline-offset:4px}
+.m{min-height:var(--z);margin-top:0!important}.t:focus{outline:0}ul.tab .t:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 [hidden]{display:none!important}
 .b>:is(form,ul){animation:auf .45s ease}@keyframes auf{from{opacity:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}.b>:is(form,ul){animation:none}}
 /* Handy: linksbündig, größer, jede Zeile gut zu treffen */
@@ -20,7 +20,7 @@ ul{list-style:none}.t{display:block;transition:color .45s ease}.t:hover,ul:has(.
 <form novalidate autocomplete="off"><label><b>Passwort</b><input id="pw" type="text" name="mw-c" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Passwort" aria-describedby="m"><span class="z" aria-hidden="true"><u></u></span></label><button tabindex="-1">Öffnen</button></form>
 <ul hidden><li><button type="button" class="t" data-z="website">Website besuchen</button></li><li><button type="button" class="t" data-z="praesentation">Präsentation herunterladen</button></li></ul>
 <p class="m" id="m" role="status"></p></div><p>markusweicker.com</p></main>
-<script>(function(){var D=document,F=D.querySelector('form'),U=D.querySelector('ul'),P=D.getElementById('pw'),M=D.getElementById('m'),W={"s": "KpTgaPLvCSMPmI2BNCCpxw==", "i": "mVZ6EeZTfXEgTZRQ", "k": "o90a03PIV/fxGi0PRgisCsORZUQ9xBQjEYhZPyXMCgG1GQqWS5dqz8lpYhGmMRYB", "n": 1000000, "v": "966b7678"},BASIS=location.pathname.indexOf("/awosuedhessen.dist/")===0?"/awosuedhessen.dist/":"/",ziel='website',PDF=true,GR={"website": 1575454, "praesentation": 5703104},da,vor={};
+<script>(function(){var D=document,F=D.querySelector('form'),U=D.querySelector('ul'),P=D.getElementById('pw'),M=D.getElementById('m'),W={"s": "ixaDzCB3R/1YoM1vWQctiQ==", "i": "V+CkMeL2VnCsGeh3", "k": "sxv2yT692AlmBnLga9YF7RGniNVBi5Gfu0R35jTMk4ZRGNvNCD8sNGhm/P2G7/yC", "n": 1000000, "v": "966b7678"},BASIS=location.pathname.indexOf("/awosuedhessen.dist/")===0?"/awosuedhessen.dist/":"/",ziel='website',PDF=true,GR={"website": 1575717, "praesentation": 5703104},da,vor={};
 function b(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function balken(x){if(x!==null)M.textContent='Wird geladen, '+Math.round(x*100)+' %'}
 function sag(t){M.textContent=t}
@@ -49,11 +49,13 @@ var h=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStr
 h=h.replace(/url\(fotos\/([\w-]+)\.webp\)/g,'url(#foto-$1)').replace(/<\/body>/i,function(x){return'<script>('+helfer+')()<\/script>'+x});
 window.__foto=fotos(k);await new Promise(function(j){setTimeout(j,320)});D.open();D.write(h);D.close()}
 catch(e){clearInterval(z);frei();sag(typeof DecompressionStream==='undefined'?'Bitte aktualisieren Sie Ihren Browser.':'Das Laden hat nicht geklappt. Bitte versuchen Sie es noch einmal.')}}
+/* Kein Kasten: Unterstrichen wird erst, wenn jemand mit der Tabulatortaste wandert */
+D.addEventListener('keydown',function(e){if(e.key==='Tab')U.classList.add('tab')});U.tabIndex=-1;U.style.outline='0';
 function frei(){F.hidden=true;U.hidden=false;bereit()}
 [].forEach.call(U.querySelectorAll('button'),function(b){b.onclick=function(){ziel=b.dataset.z;auf(da)}});
 if('serviceWorker' in navigator)try{navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){if(x.scope.indexOf(BASIS)>0)x.unregister()})}).catch(function(){})}catch(e){}
 hol().then(function(k){if(da)return;da=k;if(k){frei();lade('website')}});
 P.addEventListener('focus',function(){lade('website')});function punkte(){var z=F.querySelector('.z'),n=Math.min(P.value.length,Math.floor((z.clientWidth-4)/parseFloat(getComputedStyle(z).fontSize)/.67)),p=z.querySelectorAll('i'),a;for(a=p.length;a<n;a++)z.insertBefore(D.createElement('i'),z.lastElementChild);for(a=n;a<p.length;a++)p[a].remove()}P.oninput=function(){punkte();sag('')};D.addEventListener('click',function(e){if(!F.hidden&&!e.target.closest('label'))P.focus()});if(matchMedia('(pointer:fine)').matches)P.focus();
-F.onsubmit=function(v){v.preventDefault();if(!P.value){P.focus();return}sag('Einen Moment');schluessel(P.value).then(function(k){da=k;P.blur();leg(k);sag('');frei();U.querySelector('button').focus({preventScroll:true})},function(){P.value='';punkte();sag('Das Passwort stimmt nicht.');P.focus()})};
+F.onsubmit=function(v){v.preventDefault();if(!P.value){P.focus();return}sag('Einen Moment');schluessel(P.value).then(function(k){da=k;P.blur();leg(k);sag('');frei();U.focus({preventScroll:true})},function(){P.value='';punkte();sag('Das Passwort stimmt nicht.');P.focus()})};
 })();
 </script></body></html>
