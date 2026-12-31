@@ -12,19 +12,19 @@ input{position:absolute;inset:0;width:100%;height:100%;border-radius:0;outline:0
 form button{position:absolute;left:-99px;width:1px;height:1px;opacity:0}
 ul{list-style:none}.t{display:block;transition:color .45s ease}.t:hover,ul:has(.t:hover) .t:not(:hover){color:var(--g)}.t:hover{color:var(--s)}
 .m{min-height:var(--z);margin-top:0!important}.t:focus-visible{outline:2px solid var(--s);outline-offset:4px}
-[hidden]{display:none!important}@media(min-width:761px){.h{display:none}}
+[hidden]{display:none!important}
 .b>:is(form,ul){animation:auf .45s ease}@keyframes auf{from{opacity:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}.b>:is(form,ul){animation:none}}
 /* Handy: linksbündig, größer, jede Zeile gut zu treffen */
-@media(max-width:760px){body{font-size:24px}main{--a:14px;--r:14px;grid-template-rows:27vh 1fr auto}.t{height:44px;line-height:44px}.b>ul{margin-top:calc(var(--z)*2 - 10px)}label{padding:10px 0;margin:-10px 0}}
-</style></head><body><main><p>4. Januar 2027</p><div class="b"><p>Markus Weicker</p><h1>AWO Hessen-Süd<br>Website Redesign<br>Konzept, Struktur, <br class="h">Gestaltung, Text</h1>
+@media(max-width:760px){body{font-size:calc(100vw/390*15.9);line-height:1.25;--z:1.25em}main{--a:14px;--r:14px;grid-template-rows:27vh 1fr auto}.t{height:36px;line-height:36px;width:100%}.b>ul{margin-top:calc(var(--z)*2 - 8px)}label{padding:10px 0;margin:-10px 0}}
+</style></head><body><main><p>4. Januar 2027</p><div class="b"><p>Markus Weicker</p><h1>AWO Hessen-Süd<br>Website Redesign<br>Konzept, Struktur, Gestaltung, Text</h1>
 <form novalidate autocomplete="off"><label><b>Passwort</b><input id="pw" type="text" name="mw-c" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Passwort" aria-describedby="m"><span class="z" aria-hidden="true"><u></u></span></label><button tabindex="-1">Öffnen</button></form>
 <ul hidden><li><button type="button" class="t" data-z="website">Website besuchen</button></li><li><button type="button" class="t" data-z="praesentation">Präsentation herunterladen</button></li></ul>
 <p class="m" id="m" role="status"></p></div><p>markusweicker.com</p></main>
-<script>(function(){var D=document,F=D.querySelector('form'),U=D.querySelector('ul'),P=D.getElementById('pw'),M=D.getElementById('m'),W={"s": "KhOnfe2q7QO4jfSK27tg3Q==", "i": "eyL9OnyE0/a/jNpE", "k": "2Tp9+Zz66Gfp1566C3yJQn1PMr2ZmZkt2bo8NAV81S7k7y2hGyBfGWQ61dpM4p2j", "n": 1000000, "v": "966b7678"},BASIS=location.pathname.indexOf("/awosuedhessen.dist/")===0?"/awosuedhessen.dist/":"/",ziel='website',PDF=true,GR={"website": 1575454, "praesentation": 5703104},da,vor={};
+<script>(function(){var D=document,F=D.querySelector('form'),U=D.querySelector('ul'),P=D.getElementById('pw'),M=D.getElementById('m'),W={"s": "zNsxoJG27042kjiIDwmmKQ==", "i": "qguzl5lqrPxrSt4U", "k": "kooGLBNGDY6iTc+rpehGzRHKRdxfvGIc6TYcbOPTMR0o+zsMQ3haOAZ5CSrIwJZz", "n": 1000000, "v": "966b7678"},BASIS=location.pathname.indexOf("/awosuedhessen.dist/")===0?"/awosuedhessen.dist/":"/",ziel='website',PDF=true,GR={"website": 1575454, "praesentation": 5703104},da,vor={};
 function b(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function balken(x){if(x!==null)M.textContent='Wird geladen, '+Math.round(x*100)+' %'}
 function sag(t){M.textContent=t}
-/* Dieselbe zweite Schriftgröße wie auf markusweicker.com (rahmen.js: mass, ks). Handy: die größte der drei Größen, 24 px */
+/* Dieselbe zweite Schriftgröße wie auf markusweicker.com (rahmen.js: mass, ks). Handy: Textgröße 15,9 px bei 390 (Markus, 31.12., 10:12) */
 function mass(){var w=innerWidth,k=.02056*Math.pow(w,.398)*Math.pow(innerHeight,.6146);D.documentElement.style.setProperty('--f',(k*(w<1600?.6:w<1800?.56:.522)).toFixed(3)+'px')}mass();addEventListener('resize',mass);
 /* Schlüssel merken, wenn der Browser es erlaubt. Hängt oder fehlt der Speicher, geht es ohne weiter. */
 function bald(p,ms){return Promise.race([p,new Promise(function(j){setTimeout(j,ms)})]).catch(function(){})}
